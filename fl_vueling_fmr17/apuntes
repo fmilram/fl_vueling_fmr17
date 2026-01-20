@@ -1,0 +1,857 @@
+//HOMESCREEN
+
+// ignore_for_file: file_names
+
+import 'package:flutter/material.dart';
+import 'package:fl_iberia_fmr17/screens/ListviewScreen_fmr17.dart';
+import 'package:fl_iberia_fmr17/screens/RegisterScreen_fmr17.dart';
+import 'package:fl_iberia_fmr17/widgets/custom_text_form_field_fmr17.dart';
+
+class HomeScreen extends StatelessWidget {
+  const HomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final myFormKey = GlobalKey<FormState>();
+    final Map<String, String> formValues = {};
+
+    return Scaffold(
+      backgroundColor: const Color(0xFFC70000), // Rojo Iberia
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              // Logo centrado arriba
+              Center(
+                child: Image.asset(
+                  'assets/images/logoiberia.png',
+                  width: 120,
+                  height: 60,
+                  fit: BoxFit.contain,
+                ),
+              ),
+              const SizedBox(height: 25),
+
+              // Contenedor blanco con bordes redondeados
+              Container(
+                padding: const EdgeInsets.all(20),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Form(
+                  key: myFormKey,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      CustomTextFormField(
+                        hintText: 'E-mail',
+                        labelText: 'E-mail o Número Iberia Club',
+                        icon: Icons.email_rounded,
+                        keyboardType: TextInputType.emailAddress,
+                        formProperty: 'email',
+                        formValues: formValues,
+                      ),
+                      const SizedBox(height: 20),
+                      CustomTextFormField(
+                        hintText: 'Password',
+                        labelText: 'Contraseña',
+                        icon: Icons.password_rounded,
+                        keyboardType: TextInputType.visiblePassword,
+                        obscureText: true,
+                        formProperty: 'password',
+                        formValues: formValues,
+                      ),
+                      const SizedBox(height: 20),
+
+                      // Botón rojo solo con texto
+                      ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: const Color(0xFFC70000),
+                          padding: const EdgeInsets.symmetric(vertical: 15),
+                        ),
+                        onPressed: () {
+                          FocusScope.of(context).unfocus();
+                          if (!myFormKey.currentState!.validate()) {
+                            print('Credenciales no válidas');
+                            return;
+                          }
+                          print(formValues);
+                        },
+                        child: const Text(
+                          'Iniciar sesión',
+                          style: TextStyle(
+                            fontSize: 16,
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 15),
+
+                      Center(
+                        child: TextButton(
+                          onPressed: () => Navigator.pop(context),
+                          child: const Text(
+                            '¿Has olvidado tu contraseña?',
+                            style: TextStyle(color: Colors.black87),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+
+                      TextButton(
+                        style: TextButton.styleFrom(
+                          foregroundColor: const Color(0xFFC70000),
+                        ),
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => const ListviewScreen(),
+                            ),
+                          );
+                        },
+                        child: const Text('Continuar como invitado >'),
+                      ),
+                      const SizedBox(height: 20),
+
+                      // Pregunta de ventajas con icono de persona centrado
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: const [
+                          Icon(
+                            Icons.person,
+                            color: Color(0xFFc8102e),
+                            size: 40,
+                          ),
+                          SizedBox(width: 10),
+                          Text(
+                            '¿Quieres disfrutar de las ventajas de pertenecer a Iberia?',
+                            style: TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.w500,
+                              color: Colors.black87,
+                            ),
+                          ),
+                        ],
+                      ),
+                      TextButton(
+                        style: TextButton.styleFrom(
+                          foregroundColor: const Color(0xFFC70000),
+                        ),
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => const RegisterScreen(),
+                            ),
+                          );
+                        },
+                        child: const Text('Regístrate >'),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+
+
+
+
+
+// LISTVIEWSCREEN
+
+// ignore_for_file: file_names
+
+import 'package:flutter/material.dart';
+import 'AlertScreen_fmr17.dart';
+import 'OrganizaviajeScreen_fmr17.dart';
+import 'EspaciosScreen_fmr17.dart';
+
+class ListviewScreen extends StatelessWidget {
+  const ListviewScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Container(
+        color: Colors.red,
+        child: SafeArea(
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 20),
+                child: Image.asset(
+                  'assets/images/logoiberia.png',
+                  height: 60,
+                  fit: BoxFit.contain,
+                ),
+              ),
+              Expanded(
+                child: Container(
+                  decoration: const BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.vertical(
+                      top: Radius.circular(30),
+                    ),
+                  ),
+                  child: ListView(
+                    padding: const EdgeInsets.all(20),
+                    children: [
+                      _optionButton(
+                        context,
+                        text: 'RESERVAS',
+                        onTap: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => AlertScreen(),
+                          ),
+                        ),
+                      ),
+                      _optionButton(
+                        context,
+                        text: 'ORGANIZA TU VIAJE',
+                        onTap: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => OrganizaviajeScreen(),
+                          ),
+                        ),
+                      ),
+                      _optionButton(
+                        context,
+                        text: 'ESPACIOS CULTURALES',
+                        onTap: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => EspaciosScreen(),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _optionButton(
+    BuildContext context, {
+    required String text,
+    required VoidCallback onTap,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 15),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(15),
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 20),
+          decoration: BoxDecoration(
+            color: Colors.grey[300],
+            borderRadius: BorderRadius.circular(15),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                text,
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const Icon(Icons.arrow_forward_ios, size: 20),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+
+
+
+
+
+
+// ESPACIOSSCREEN
+
+// ignore_for_file: file_names
+
+import 'package:flutter/material.dart';
+
+class EspaciosScreen extends StatelessWidget {
+  const EspaciosScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.white,
+      appBar: AppBar(
+        backgroundColor: Colors.red,
+        title: const Text('Espacios Culturales'),
+      ),
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 20),
+              child: Image.asset(
+                'assets/images/logoiberia2.png',
+                height: 60,
+                fit: BoxFit.contain,
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(10),
+              child: Column(
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      _placeCard(
+                        'assets/images/parqueGuell.jpg',
+                        'Parque Güell',
+                      ),
+                      const SizedBox(width: 10),
+                      _placeCard(
+                        'assets/images/museolouvre.jpg',
+                        'Museo del Louvre',
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      _placeCard(
+                        'assets/images/torrelondres.jpg',
+                        'Torre de Londres',
+                      ),
+                      const SizedBox(width: 10),
+                      _placeCard(
+                        'assets/images/rijksmuseum.jpg',
+                        'Rijksmuseum',
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  _placeCardLarge(
+                    'assets/images/palacioducal.jpg',
+                    'Palacio Ducal, Venecia',
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _placeCard(String imagePath, String title) {
+    return Expanded(
+      child: Stack(
+        children: [
+          Container(
+            height: 150,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(15),
+              image: DecorationImage(
+                image: AssetImage(imagePath),
+                fit: BoxFit.cover,
+              ),
+            ),
+          ),
+          Container(
+            height: 150,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(15),
+              gradient: LinearGradient(
+                colors: [Colors.black.withOpacity(0.5), Colors.transparent],
+                begin: Alignment.bottomCenter,
+                end: Alignment.topCenter,
+              ),
+            ),
+            alignment: Alignment.bottomCenter,
+            child: Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Text(
+                title,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 16,
+                  shadows: [
+                    Shadow(
+                      color: Colors.black45,
+                      offset: Offset(0, 1),
+                      blurRadius: 2,
+                    ),
+                  ],
+                ),
+                textAlign: TextAlign.center,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _placeCardLarge(String imagePath, String title) {
+    return Container(
+      height: 180,
+      margin: const EdgeInsets.only(top: 10),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(15),
+        image: DecorationImage(image: AssetImage(imagePath), fit: BoxFit.cover),
+      ),
+      alignment: Alignment.bottomCenter,
+      child: Container(
+        height: 50,
+        decoration: BoxDecoration(
+          borderRadius: const BorderRadius.vertical(
+            bottom: Radius.circular(15),
+          ),
+          color: Colors.black.withOpacity(0.5),
+        ),
+        alignment: Alignment.center,
+        child: Text(
+          title,
+          style: const TextStyle(
+            color: Colors.white,
+            fontWeight: FontWeight.bold,
+            fontSize: 18,
+          ),
+          textAlign: TextAlign.center,
+        ),
+      ),
+    );
+  }
+}
+
+
+
+
+
+
+//ALERTSCREEN
+
+// ignore_for_file: file_names
+
+import 'package:flutter/material.dart';
+
+class AlertScreen extends StatelessWidget {
+  const AlertScreen({super.key});
+
+  void displayDialog(BuildContext context) {
+    showDialog(
+      barrierDismissible: true,
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          backgroundColor: Colors.white,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(15),
+          ),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Image.asset(
+                'assets/images/logoiberia2.png',
+                height: 60,
+                fit: BoxFit.contain,
+              ),
+              const SizedBox(height: 20),
+              const Text(
+                'El sistema de reservas está deshabilitado en estos momentos.',
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 16),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              style: TextButton.styleFrom(
+                backgroundColor: Colors.grey[300],
+                foregroundColor: Colors.black,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 20,
+                  vertical: 10,
+                ),
+              ),
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Aceptar', style: TextStyle(fontSize: 16)),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(backgroundColor: Colors.red, title: const Text('Aviso')),
+      body: Center(
+        child: ElevatedButton(
+          onPressed: () => displayDialog(context),
+          style: ElevatedButton.styleFrom(
+            backgroundColor: Colors.grey[300],
+            foregroundColor: Colors.black,
+            padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 15),
+          ),
+          child: const Text('Mostrar Aviso', style: TextStyle(fontSize: 18)),
+        ),
+      ),
+    );
+  }
+}
+
+
+
+
+
+
+//ORGANIZAVIAJESCREEN
+
+
+// ignore_for_file: file_names
+
+import 'package:flutter/material.dart';
+
+class OrganizaviajeScreen extends StatelessWidget {
+  const OrganizaviajeScreen({super.key});
+
+  final List<Map<String, dynamic>> options = const [
+    {'icon': Icons.chat_bubble_outline, 'text': 'Prenda Digital'},
+    {'icon': Icons.chat_rounded, 'text': 'iBot'},
+    {'icon': Icons.bed, 'text': 'Hoteles'},
+    {'icon': Icons.car_rental, 'text': 'Coches'},
+    {'icon': Icons.add_card_outlined, 'text': 'Tarjetas de embarque'},
+    {'icon': Icons.backup, 'text': 'BoB'},
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.white,
+      appBar: AppBar(
+        backgroundColor: Colors.red,
+        title: const Text('Organiza tu viaje'),
+      ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 15),
+        child: Column(
+          children: [
+            Image.asset(
+              'assets/images/logoiberia2.png',
+              height: 60,
+              fit: BoxFit.contain,
+            ),
+            const SizedBox(height: 20),
+            GridView.builder(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              itemCount: options.length,
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                crossAxisSpacing: 15,
+                mainAxisSpacing: 15,
+                childAspectRatio: 1.2,
+              ),
+              itemBuilder: (context, index) {
+                final option = options[index];
+                return _optionCard(
+                  context,
+                  icon: option['icon'],
+                  text: option['text'],
+                );
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _optionCard(
+    BuildContext context, {
+    required IconData icon,
+    required String text,
+  }) {
+    return InkWell(
+      onTap: () => Navigator.pop(context),
+      borderRadius: BorderRadius.circular(15),
+      child: Container(
+        decoration: BoxDecoration(
+          color: Colors.grey[200],
+          borderRadius: BorderRadius.circular(15),
+          boxShadow: const [
+            BoxShadow(
+              color: Colors.black12,
+              blurRadius: 5,
+              offset: Offset(0, 3),
+            ),
+          ],
+        ),
+        padding: const EdgeInsets.all(15),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(icon, size: 40, color: Colors.red[700]),
+            const SizedBox(height: 10),
+            Text(
+              text,
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+
+
+
+//REGISTERSCREEN
+
+// ignore_for_file: file_names
+
+import 'package:flutter/material.dart';
+import 'package:fl_iberia_fmr17/widgets/custom_text_form_field_fmr17.dart';
+
+class RegisterScreen extends StatefulWidget {
+  const RegisterScreen({super.key});
+
+  @override
+  State<RegisterScreen> createState() => _RegisterScreenState();
+}
+
+class _RegisterScreenState extends State<RegisterScreen> {
+  final _formKey = GlobalKey<FormState>();
+  final Map<String, String> formValues = {
+    'nombre': '',
+    'apellido1': '',
+    'apellido2': '',
+    'email': '',
+    'password': '',
+    'role': 'usuario',
+  };
+
+  bool isAdult = false;
+  bool acceptTerms = false;
+  bool acceptMarketing = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFFc8102e),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              const SizedBox(height: 30),
+
+              // Logo a la izquierda de la frase de bienvenida
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Image.asset(
+                    'assets/images/logoiberia.png',
+                    width: 50,
+                    height: 50,
+                  ),
+                  const SizedBox(width: 10),
+                  const Text(
+                    'Hola, te damos la bienvenida a Iberia',
+                    style: TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.w500,
+                      color: Colors.white,
+                    ),
+                  ),
+                ],
+              ),
+
+              const SizedBox(height: 30),
+
+              // Formulario
+              Container(
+                padding: const EdgeInsets.all(20),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(15),
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Colors.black26,
+                      blurRadius: 8,
+                      offset: Offset(0, 4),
+                    ),
+                  ],
+                ),
+                child: Form(
+                  key: _formKey,
+                  child: Column(
+                    children: [
+                      const Text(
+                        'INICIAR SESIÓN',
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          color: Colors.black87,
+                        ),
+                      ),
+                      const SizedBox(height: 15),
+                      CustomTextFormField(
+                        hintText: 'Correo electrónico',
+                        labelText: 'Correo electrónico',
+                        formProperty: 'email',
+                        formValues: formValues,
+                      ),
+                      const SizedBox(height: 15),
+                      CustomTextFormField(
+                        hintText: 'Contraseña',
+                        labelText: 'Contraseña',
+                        formProperty: 'password',
+                        formValues: formValues,
+                        icon: Icons.remove_red_eye,
+                        obscureText: true,
+                      ),
+                      const SizedBox(height: 15),
+                      CustomTextFormField(
+                        hintText: 'Nombre',
+                        labelText: 'Nombre',
+                        formProperty: 'nombre',
+                        formValues: formValues,
+                      ),
+                      const SizedBox(height: 15),
+                      CustomTextFormField(
+                        hintText: 'Primer apellido',
+                        labelText: 'Primer apellido',
+                        formProperty: 'apellido1',
+                        formValues: formValues,
+                      ),
+                      const SizedBox(height: 15),
+                      CustomTextFormField(
+                        hintText: 'Segundo apellido (opcional)',
+                        labelText: 'Segundo apellido',
+                        formProperty: 'apellido2',
+                        formValues: formValues,
+                      ),
+                      const SizedBox(height: 20),
+
+                      // Checkboxes
+                      CheckboxListTile(
+                        value: isAdult,
+                        onChanged: (val) {
+                          setState(() {
+                            isAdult = val ?? false;
+                          });
+                        },
+                        title: const Text('Tengo más de 18 años'),
+                        controlAffinity: ListTileControlAffinity.leading,
+                      ),
+                      CheckboxListTile(
+                        value: acceptTerms,
+                        onChanged: (val) {
+                          setState(() {
+                            acceptTerms = val ?? false;
+                          });
+                        },
+                        title: const Text(
+                          'Acepto los Términos y condiciones y la Política de Privacidad',
+                        ),
+                        controlAffinity: ListTileControlAffinity.leading,
+                      ),
+                      CheckboxListTile(
+                        value: acceptMarketing,
+                        onChanged: (val) {
+                          setState(() {
+                            acceptMarketing = val ?? false;
+                          });
+                        },
+                        title: const Text(
+                          'Consiento el uso de mis datos para comunicaciones personalizadas',
+                        ),
+                        controlAffinity: ListTileControlAffinity.leading,
+                      ),
+                      const SizedBox(height: 20),
+
+                      // Botón de registro
+                      SizedBox(
+                        width: double.infinity,
+                        child: ElevatedButton(
+                          onPressed: () {
+                            if (!_formKey.currentState!.validate()) return;
+                            print(formValues);
+                          },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: const Color(0xFFc8102e),
+                            padding: const EdgeInsets.symmetric(vertical: 15),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                          ),
+                          child: const Text(
+                            'Regístrate en Iberia Club',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+
+              const SizedBox(height: 30),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+
+
+//ASSETS
+
+  flutter_lints: ^5.0.0
+
+# For information on the generic Dart part of this file, see the
+# following page: https://dart.dev/tools/pub/pubspec
+
+# The following section is specific to Flutter packages.
+flutter:
+  uses-material-design: true
+
+
+  assets:
+    - assets/images/
